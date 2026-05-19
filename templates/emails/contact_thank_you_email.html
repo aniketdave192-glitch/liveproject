@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Thank You for Contacting BATCH.APP</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        .body-content {
+            padding: 40px;
+            color: #333333;
+            line-height: 1.6;
+        }
+        .body-content h2 {
+            color: #764ba2;
+            margin-top: 0;
+        }
+        .details-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        .footer {
+            background-color: #f1f1f1;
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #777777;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #667eea;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>BATCH.APP</h1>
+        </div>
+        
+        <div class="body-content">
+            <h2>Hello {{ name }},</h2>
+            <p>Thank you for reaching out to us! We have received your message and our support team is already reviewing it. We aim to respond to all inquiries within 24 business hours.</p>
+            
+            <p>For your records, here is a copy of the details you submitted:</p>
+            
+            <div class="details-box">
+                <strong>Subject:</strong> {{ subject }}<br><br>
+                <strong>Message:</strong><br>
+                {{ message|linebreaksbr }}
+            </div>
+            
+            <p>If you have any additional information to add, simply reply to this email.</p>
+            
+            <center>
+                <a href="http://127.0.0.1:8000/" class="btn">Visit BATCH.APP</a>
+            </center>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2026 BATCH.APP. All rights reserved.</p>
+            <p>101, Aditya Complex, Rajkot, Gujarat</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP - Batch App{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card glass-card p-4 p-md-5 text-center">
+                <div class="mb-4">
+                    <span class="display-4 text-primary"><i class="fa-solid fa-envelope-open-text"></i></span>
+                    <h2 class="fw-bold text-dark mt-3">OTP Verification</h2>
+                    <p class="text-muted">Enter the 6-digit OTP code sent to your registered email address.</p>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label for="{{ form.otp.id_for_label }}" class="form-label fw-semibold text-secondary mb-3">Verification Code</label>
+                        {{ form.otp }}
+                        {% if form.otp.errors %}
+                            <div class="text-danger small mt-2">
+                                {% for error in form.otp.errors %}
+                                    <i class="fa-solid fa-circle-exclamation me-1"></i> {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <button type="submit" class="btn btn-custom-primary w-100 py-3">
+                        <i class="fa-solid fa-shield-check me-2"></i> Verify & Activate
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0 small">Did not receive email? Please check your console terminal output if running locally, or contact support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

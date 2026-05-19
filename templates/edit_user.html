@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit User - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card glass-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-dark"><i class="fa-solid fa-user-gear text-primary me-2"></i>Edit User Info</h2>
+                    <p class="text-muted">Modify profile details and permissions for user <strong>@{{ edit_user.username }}</strong>.</p>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        {% if field.field.widget.input_type == "checkbox" %}
+                            <div class="form-check form-switch mb-3 p-3 bg-light rounded-3">
+                                {{ field }}
+                                <label class="form-check-label fw-semibold text-secondary ms-2" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in field.errors %}
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i> {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label fw-semibold text-secondary">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in field.errors %}
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i> {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary w-50 py-3">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-custom-primary w-50 py-3">
+                            <i class="fa-solid fa-floppy-disk me-2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
